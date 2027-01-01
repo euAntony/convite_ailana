@@ -11,7 +11,7 @@ const FESTA = {
 document.querySelectorAll('[data-campo]').forEach((el) => {
   el.textContent = FESTA[el.dataset.campo];
 });
-document.title = `${FESTA.nome} Ailana faz 9 anos!`;
+document.title = `${FESTA.nome} faz 9 anos!`;
 
 // Links do mapa e da confirmação
 const mapa = document.getElementById('btn-mapa');
