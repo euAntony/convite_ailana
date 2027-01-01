@@ -1,0 +1,219 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --rosa: #ec4899;
+  --rosa-escuro: #be185d;
+  --rosa-claro: #fce7f3;
+  --lilas: #c084fc;
+  --texto: #5b3a54;
+}
+
+body {
+  font-family: 'Fredoka', 'Segoe UI', sans-serif;
+  background: linear-gradient(160deg, #fbcfe8 0%, #fdf2f8 50%, #e9d5ff 100%) fixed;
+  color: var(--texto);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Telas --- */
+.screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 56px 20px 40px;
+  text-align: center;
+}
+
+/* garante que o que está com "hidden" não apareça (ex.: botão do mapa sem local) */
+[hidden] { display: none !important; }
+
+#splash-screen {
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+#splash-screen.saindo {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+/* --- Cartão --- */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 430px;
+  padding: 40px 26px 32px;
+  background: rgba(255, 255, 255, .94);
+  border: 3px solid #fbcfe8;
+  border-radius: 28px;
+  box-shadow: 0 20px 45px rgba(190, 24, 93, .2);
+  animation: entrar .8s cubic-bezier(.175, .885, .32, 1.275) both;
+}
+
+/* Botão "play" decorativo */
+.play {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  translate: -50% 0;
+  width: 76px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--rosa), var(--lilas));
+  box-shadow: 0 8px 18px rgba(236, 72, 153, .4);
+}
+
+.play::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 30px;
+  border-left: 20px solid #fff;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+}
+
+.badge {
+  display: inline-block;
+  margin: 4px 0 16px;
+  padding: 6px 16px;
+  background: var(--rosa-claro);
+  border-radius: 20px;
+  color: var(--rosa-escuro);
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+h1, h2 {
+  color: var(--rosa-escuro);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; outline: none; }
+
+.idade {
+  margin: 8px 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--lilas);
+}
+
+.idade strong {
+  display: block;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--rosa);
+  text-shadow: 4px 4px 0 #fbcfe8;
+}
+
+.texto {
+  margin: 12px 0 24px;
+  line-height: 1.5;
+}
+
+/* --- Detalhes da festa --- */
+.detalhes {
+  list-style: none;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.detalhes li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  background: #fdf2f8;
+  border: 2px dashed #f9a8d4;
+  border-radius: 16px;
+}
+
+.detalhes span { font-size: 1.5rem; }
+.detalhes small { display: block; color: var(--rosa-escuro); }
+.detalhes b { font-weight: 500; }
+
+/* --- Botões --- */
+.btn {
+  display: inline-block;
+  margin: 5px;
+  padding: 14px 28px;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #db2777, #9333ea);
+  color: #fff;
+  font: 600 1.05rem 'Fredoka', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(219, 39, 119, .3);
+  transition: transform .2s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-claro {
+  background: #fff;
+  border-color: #f9a8d4;
+  color: var(--rosa-escuro);
+  box-shadow: none;
+}
+
+/* --- Enfeites flutuantes --- */
+.item {
+  position: absolute;
+  font-size: 2.4rem;
+  animation: flutuar 4s ease-in-out infinite alternate;
+}
+
+.i1 { top: 8%;  left: 8%; }
+.i2 { top: 14%; right: 10%; animation-delay: .7s; }
+.i3 { top: 48%; left: 14%;  animation-delay: 1.4s; }
+.i4 { bottom: 10%; left: 10%; animation-delay: .3s; }
+.i5 { bottom: 18%; right: 14%; animation-delay: 1s; }
+.i6 { top: 52%; right: 8%;  animation-delay: 1.8s; }
+
+/* --- Confete --- */
+.confete {
+  position: fixed;
+  top: -20px;
+  z-index: 10;
+  pointer-events: none;
+  animation: cair linear forwards;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(20px) scale(.85); }
+}
+
+@keyframes flutuar {
+  to { transform: translateY(-16px) rotate(10deg); }
+}
+
+@keyframes cair {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* --- Celular --- */
+@media (max-width: 560px) {
+  .item { font-size: 1.6rem; }
+  .i1, .i2 { top: 2%; }
+  .i3, .i6 { display: none; }
+  .i4, .i5 { bottom: 2%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
