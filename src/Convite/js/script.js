@@ -1,26 +1,40 @@
+'use strict';
+
 // ============================================================
 // CONFIGURAÇÕES
 
-const GOOGLE_SHEETS_URL =
+// IMPORTANTE:
+// Cole aqui a URL REAL da implantação do Google Apps Script.
+// Ela deve começar com:
+// https://script.google.com/macros/s/
+//
+// E terminar com:
+// /exec
+//
+// NÃO coloque aqui o link do Google Maps.
+
+const GOOGLE_SHEETS_URL = '';
+
+
+// Link correto da localização informado pela família.
+const MAPS_URL =
   'https://maps.app.goo.gl/ywEuDBuPxe9kGkcL9';
 
-// Número informado pela família.
-// Confira se não falta um dígito.
+
+// Números informados pela família.
+// Formato: código do país + DDD + número, somente dígitos.
+
 const RSVP_WHATSAPP = '553498790281';
 
 const QUESTIONS_WHATSAPP = '553498790281';
 
-// Endereço informado pela família.
-const MAPS_QUERY =
-  'Rua Sebastião Sabino de Oliveira (Antiga E), nº 60, Bairro Vila Olímpica';
 
-const MAPS_URL =
-  'https://maps.app.goo.gl/ywEuDBuPxe9kGkcL9' +
-  encodeURIComponent(MAPS_QUERY);
+// Data e horário da festa:
+// 02/01/2027 às 19h30 (horário de Brasília).
 
-// Data e horário da festa.
 const eventDate =
   new Date('2027-01-02T19:30:00-03:00').getTime();
+
 
 const byId = (id) => document.getElementById(id);
 
@@ -31,16 +45,23 @@ const byId = (id) => document.getElementById(id);
 function updateCountdown() {
 
   const now = Date.now();
+
   const distance = eventDate - now;
 
   const title = byId('countdownTitle');
+
   const timerGrid = byId('timerGrid');
+
+  if (!title || !timerGrid) return;
 
   if (distance <= 0) {
 
     byId('days').textContent = '00';
+
     byId('hours').textContent = '00';
+
     byId('minutes').textContent = '00';
+
     byId('seconds').textContent = '00';
 
     title.textContent = distance > -86400000
@@ -48,18 +69,38 @@ function updateCountdown() {
       : '💖 A festa já aconteceu!';
 
     timerGrid.hidden = true;
+
     return;
   }
 
-  const days = Math.floor(distance / 86400000);
-  const hours = Math.floor((distance % 86400000) / 3600000);
-  const minutes = Math.floor((distance % 3600000) / 60000);
-  const seconds = Math.floor((distance % 60000) / 1000);
+  timerGrid.hidden = false;
 
-  byId('days').textContent = String(days).padStart(2, '0');
-  byId('hours').textContent = String(hours).padStart(2, '0');
-  byId('minutes').textContent = String(minutes).padStart(2, '0');
-  byId('seconds').textContent = String(seconds).padStart(2, '0');
+  const days = Math.floor(distance / 86400000);
+
+  const hours = Math.floor(
+    (distance % 86400000) / 3600000
+  );
+
+  const minutes = Math.floor(
+    (distance % 3600000) / 60000
+  );
+
+  const seconds = Math.floor(
+    (distance % 60000) / 1000
+  );
+
+  byId('days').textContent =
+    String(days).padStart(2, '0');
+
+  byId('hours').textContent =
+    String(hours).padStart(2, '0');
+
+  byId('minutes').textContent =
+    String(minutes).padStart(2, '0');
+
+  byId('seconds').textContent =
+    String(seconds).padStart(2, '0');
+
 }
 
 
@@ -69,7 +110,11 @@ function updateCountdown() {
 function toggleExpand(id) {
 
   const content = byId(id);
-  const button = document.querySelector(`[aria-controls="${id}"]`);
+
+  const button = document.querySelector(
+    `[aria-controls="${id}"]`
+  );
+
   const arrow = byId(`${id}-arrow`);
 
   if (!content || !button || !arrow) return;
@@ -77,22 +122,33 @@ function toggleExpand(id) {
   const shouldOpen = content.hidden;
 
   document.querySelectorAll('.expand-content').forEach((section) => {
+
     section.hidden = true;
+
   });
 
   document.querySelectorAll('.expand-header').forEach((header) => {
+
     header.setAttribute('aria-expanded', 'false');
+
   });
 
   document.querySelectorAll('.expand-arrow').forEach((item) => {
+
     item.textContent = '＋';
+
   });
 
   if (shouldOpen) {
+
     content.hidden = false;
+
     button.setAttribute('aria-expanded', 'true');
+
     arrow.textContent = '−';
+
   }
+
 }
 
 
@@ -102,12 +158,14 @@ function toggleExpand(id) {
 function throwConfetti() {
 
   const colors = [
+
     '#ec4899',
     '#be185d',
     '#a78bfa',
     '#f9a8d4',
     '#fbbf24',
     '#ffffff'
+
   ];
 
   for (let i = 0; i < 65; i += 1) {
@@ -116,7 +174,8 @@ function throwConfetti() {
 
     piece.className = 'confetti';
 
-    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.left =
+      `${Math.random() * 100}vw`;
 
     piece.style.backgroundColor =
       colors[Math.floor(Math.random() * colors.length)];
@@ -136,7 +195,9 @@ function throwConfetti() {
     document.body.appendChild(piece);
 
     window.setTimeout(() => piece.remove(), 4500);
+
   }
+
 }
 
 
@@ -147,12 +208,20 @@ function openModal() {
 
   const modal = byId('rsvpModal');
 
+  if (!modal) return;
+
   modal.classList.add('active');
+
   modal.setAttribute('aria-hidden', 'false');
 
   document.body.classList.add('modal-open');
 
-  window.setTimeout(() => byId('guestName').focus(), 50);
+  window.setTimeout(() => {
+
+    byId('guestName')?.focus();
+
+  }, 50);
+
 }
 
 
@@ -160,13 +229,26 @@ function closeModal() {
 
   const modal = byId('rsvpModal');
 
+  if (!modal) return;
+
   modal.classList.remove('active');
+
   modal.setAttribute('aria-hidden', 'true');
 
   document.body.classList.remove('modal-open');
 
-  byId('rsvpStatus').textContent = '';
-  byId('rsvpStatus').className = 'rsvp-status';
+  const status = byId('rsvpStatus');
+
+  if (status) {
+
+    status.textContent = '';
+
+    status.className = 'rsvp-status';
+
+  }
+
+  byId('rsvpButton')?.focus();
+
 }
 
 
@@ -174,7 +256,9 @@ function closeModal() {
 // WHATSAPP
 
 function cleanPhone(value) {
+
   return String(value || '').replace(/\D/g, '');
+
 }
 
 
@@ -184,16 +268,21 @@ function buildWhatsAppMessage(data) {
     '*Confirmação de presença - Aniversário de 9 anos da Ailana* 🎀\n\n';
 
   message += `👤 *Nome:* ${data.nome}\n`;
+
   message += `👨‍👩‍👧‍👦 *Adultos:* ${data.adultos}\n`;
+
   message += `🧒 *Crianças:* ${data.criancas}\n`;
 
   if (data.observacao) {
+
     message += `📝 *Observações:* ${data.observacao}\n`;
+
   }
 
   message += '\nEstamos felizes em comemorar com vocês! 💗';
 
   return `https://wa.me/${cleanPhone(RSVP_WHATSAPP)}?text=${encodeURIComponent(message)}`;
+
 }
 
 
@@ -205,35 +294,61 @@ function handleRSVPSubmit(event) {
   event.preventDefault();
 
   const form = byId('rsvpForm');
+
   const submitButton = byId('btnSubmitRSVP');
+
   const status = byId('rsvpStatus');
 
-  if (!form.reportValidity()) return;
+  if (!form || !submitButton || !status || !form.reportValidity()) return;
+
+
+  // Dados preenchidos pelo convidado.
 
   const data = {
+
     nome: byId('guestName').value.trim(),
+
     adultos: Number(byId('adultsCount').value),
+
     criancas: Number(byId('kidsCount').value),
+
     observacao: byId('obs').value.trim()
+
   };
 
-  // Verificação dos campos.
+
+  // VERIFICAÇÃO DO NOME.
+
   if (!data.nome) {
 
-    status.textContent = 'Informe seu nome para continuar.';
+    status.textContent =
+      'Informe seu nome para continuar.';
+
     status.className = 'rsvp-status error';
 
     return;
+
   }
 
+
+  // VERIFICAÇÃO DAS QUANTIDADES.
+
   if (
+
     !Number.isInteger(data.adultos) ||
+
     !Number.isInteger(data.criancas) ||
+
     data.adultos < 0 ||
+
     data.criancas < 0 ||
+
     data.adultos > 20 ||
+
     data.criancas > 20 ||
+
     data.adultos + data.criancas < 1
+
   ) {
 
     status.textContent =
@@ -242,60 +357,97 @@ function handleRSVPSubmit(event) {
     status.className = 'rsvp-status error';
 
     return;
+
   }
 
+
+  // VERIFICAÇÃO DA URL DO GOOGLE SHEETS.
+
+  // A URL do Apps Script é independente do link do Google Maps.
+
+  const sheetsUrl = String(GOOGLE_SHEETS_URL || '').trim();
+
   if (
-    !GOOGLE_SHEETS_URL.startsWith('https://script.google.com/macros/s/') ||
-    !GOOGLE_SHEETS_URL.endsWith('/exec')
+
+    !sheetsUrl.startsWith('https://script.google.com/macros/s/') ||
+
+    !sheetsUrl.endsWith('/exec')
+
   ) {
 
     status.textContent =
-      'A URL do Google Apps Script não está configurada corretamente.';
+      'A localização está configurada, mas falta configurar a URL /exec do Google Apps Script para registrar as confirmações.';
 
     status.className = 'rsvp-status error';
 
     return;
+
   }
 
-  // Abre o WhatsApp em uma nova janela durante o clique do usuário.
+
+  // ABRE UMA JANELA PARA O WHATSAPP.
+
+  // Isso ajuda a evitar bloqueios de pop-up do navegador.
+
   const phone = cleanPhone(RSVP_WHATSAPP);
 
   let whatsappWindow = null;
 
   if (phone) {
+
     whatsappWindow = window.open('about:blank', '_blank');
+
   }
 
-  submitButton.disabled = true;
-  submitButton.textContent = 'Registrando confirmação...';
 
-  status.textContent = 'Salvando seus dados na lista da festa. 💗';
+  // DESABILITA O BOTÃO DURANTE O ENVIO.
+
+  submitButton.disabled = true;
+
+  submitButton.textContent =
+    'Registrando confirmação...';
+
+  status.textContent =
+    'Salvando seus dados na lista da festa. 💗';
+
   status.className = 'rsvp-status';
 
-  // Nome da função de retorno JSONP.
+
+  // NOME DA FUNÇÃO JSONP.
+
   const callbackName = 'handleRsvpSheetResponse';
 
-  // Parâmetros enviados ao Apps Script.
+
+  // PARÂMETROS ENVIADOS AO GOOGLE APPS SCRIPT.
+
   const params = new URLSearchParams({
 
     nome: data.nome,
+
     adultos: String(data.adultos),
+
     criancas: String(data.criancas),
+
     observacao: data.observacao,
 
-    // Este parâmetro é essencial para o retorno JSONP.
     prefix: callbackName
 
   });
+
+
+  // CRIA O SCRIPT PARA ENVIAR A REQUISIÇÃO.
 
   const script = document.createElement('script');
 
   script.async = true;
 
   let finished = false;
+
   let timeoutId;
 
-  // Limpeza dos recursos após o retorno.
+
+  // LIMPEZA DOS RECURSOS APÓS O RETORNO.
+
   function cleanup() {
 
     window.clearTimeout(timeoutId);
@@ -303,9 +455,12 @@ function handleRSVPSubmit(event) {
     script.remove();
 
     delete window[callbackName];
+
   }
 
-  // Tratamento de falhas.
+
+  // TRATAMENTO DE FALHAS.
+
   function finishWithError(message) {
 
     if (finished) return;
@@ -315,7 +470,9 @@ function handleRSVPSubmit(event) {
     cleanup();
 
     if (whatsappWindow && !whatsappWindow.closed) {
+
       whatsappWindow.close();
+
     }
 
     submitButton.disabled = false;
@@ -324,11 +481,15 @@ function handleRSVPSubmit(event) {
       '💌 Enviar confirmação';
 
     status.textContent = message;
+
     status.className = 'rsvp-status error';
+
   }
 
-  // Resposta recebida do Google Apps Script.
-  window[callbackName] = function(result) {
+
+  // RESPOSTA RECEBIDA DO GOOGLE APPS SCRIPT.
+
+  window[callbackName] = function (result) {
 
     if (finished) return;
 
@@ -341,11 +502,15 @@ function handleRSVPSubmit(event) {
     submitButton.textContent =
       '💌 Enviar confirmação';
 
-    // Se houver erro na gravação.
+
+    // SE HOUVER ERRO NA GRAVAÇÃO.
+
     if (!result || result.ok !== true) {
 
       if (whatsappWindow && !whatsappWindow.closed) {
+
         whatsappWindow.close();
+
       }
 
       status.textContent =
@@ -355,9 +520,12 @@ function handleRSVPSubmit(event) {
       status.className = 'rsvp-status error';
 
       return;
+
     }
 
-    // Registro efetuado.
+
+    // REGISTRO EFETUADO.
+
     status.textContent =
       'Confirmação registrada na planilha! Abrindo o WhatsApp...';
 
@@ -367,7 +535,9 @@ function handleRSVPSubmit(event) {
 
     form.reset();
 
-    // Redirecionamento para WhatsApp.
+
+    // REDIRECIONAMENTO PARA O WHATSAPP.
+
     if (phone) {
 
       const whatsappUrl = buildWhatsAppMessage(data);
@@ -391,7 +561,9 @@ function handleRSVPSubmit(event) {
 
   };
 
-  // Tempo máximo de espera.
+
+  // TEMPO MÁXIMO DE ESPERA.
+
   timeoutId = window.setTimeout(() => {
 
     finishWithError(
@@ -400,8 +572,10 @@ function handleRSVPSubmit(event) {
 
   }, 25000);
 
-  // Erro ao carregar o script remoto.
-  script.onerror = function() {
+
+  // ERRO AO CARREGAR O SCRIPT REMOTO.
+
+  script.onerror = function () {
 
     finishWithError(
       'Não foi possível carregar a resposta do Apps Script. Verifique se a implantação está ativa e permite acesso.'
@@ -409,15 +583,18 @@ function handleRSVPSubmit(event) {
 
   };
 
-  // Envia a requisição.
-  const separator = GOOGLE_SHEETS_URL.includes('?')
+
+  // ENVIA A REQUISIÇÃO.
+
+  const separator = sheetsUrl.includes('?')
     ? '&'
     : '?';
 
   script.src =
-    `${GOOGLE_SHEETS_URL}${separator}${params.toString()}`;
+    `${sheetsUrl}${separator}${params.toString()}`;
 
   document.body.appendChild(script);
+
 }
 
 
@@ -426,40 +603,58 @@ function handleRSVPSubmit(event) {
 
 function configureButtons() {
 
-  byId('rsvpButton').addEventListener(
+
+  // BOTÃO DE CONFIRMAÇÃO.
+
+  byId('rsvpButton')?.addEventListener(
     'click',
     openModal
   );
 
-  byId('rsvpForm').addEventListener(
+
+  // FORMULÁRIO.
+
+  byId('rsvpForm')?.addEventListener(
     'submit',
     handleRSVPSubmit
   );
 
-  // Fechar no botão X ou ao clicar fora da janela.
+
+  // FECHAR NO BOTÃO X OU AO CLICAR FORA DA JANELA.
+
   document.querySelectorAll('[data-close-rsvp]').forEach((element) => {
 
     element.addEventListener('click', closeModal);
 
   });
 
-  // Fechar ao pressionar ESC.
+
+  // FECHAR AO PRESSIONAR ESC.
+
   document.addEventListener('keydown', (event) => {
 
     if (
+
       event.key === 'Escape' &&
-      byId('rsvpModal').classList.contains('active')
+
+      byId('rsvpModal')?.classList.contains('active')
+
     ) {
+
       closeModal();
+
     }
 
   });
 
-  // Botão de dúvidas no WhatsApp.
+
+  // BOTÃO DE DÚVIDAS NO WHATSAPP.
+
   const whatsappButton = byId('whatsappButton');
+
   const questionsPhone = cleanPhone(QUESTIONS_WHATSAPP);
 
-  if (questionsPhone) {
+  if (whatsappButton && questionsPhone) {
 
     whatsappButton.hidden = false;
 
@@ -470,23 +665,40 @@ function configureButtons() {
 
   }
 
-  // Botão do mapa.
+
+  // BOTÃO DE LOCALIZAÇÃO.
+
+  // UTILIZA EXCLUSIVAMENTE O LINK CORRETO DO GOOGLE MAPS.
+
   const locationButton = byId('locationButton');
 
-  if (MAPS_URL.trim()) {
+  if (locationButton) {
 
-    locationButton.hidden = false;
     locationButton.href = MAPS_URL;
 
+    locationButton.hidden = false;
+
   }
+
 }
 
 
 // ============================================================
 // INICIALIZAÇÃO
 
-updateCountdown();
+document.addEventListener('DOMContentLoaded', () => {
 
-window.setInterval(updateCountdown, 1000);
+  updateCountdown();
 
-configureButtons();
+  window.setInterval(updateCountdown, 1000);
+
+  configureButtons();
+
+});
+
+
+// MANTÉM AS FUNÇÕES ACESSÍVEIS AOS ONCLICK DO HTML.
+
+window.toggleExpand = toggleExpand;
+
+window.throwConfetti = throwConfetti;
