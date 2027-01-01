@@ -2,7 +2,7 @@
 // CONFIGURAÇÕES
 
 const GOOGLE_SHEETS_URL =
-  'https://script.google.com/macros/s/AKfycbxYXYC08VOHvKGV_PXGUKxetm4bqn3osaTD0ghK9n5SNjTIUr3kDFjpcQMdlGWDlBFREA/exec';
+  'https://maps.app.goo.gl/ywEuDBuPxe9kGkcL9';
 
 // Número informado pela família.
 // Confira se não falta um dígito.
@@ -15,7 +15,7 @@ const MAPS_QUERY =
   'Rua Sebastião Sabino de Oliveira (Antiga E), nº 60, Bairro Vila Olímpica';
 
 const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=' +
+  'https://maps.app.goo.gl/ywEuDBuPxe9kGkcL9' +
   encodeURIComponent(MAPS_QUERY);
 
 // Data e horário da festa.
