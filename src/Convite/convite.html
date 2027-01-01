@@ -5,42 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f6d5f0">
   <meta name="description" content="Convite especial para os 9 anos da Ailana!">
-  <title>9 anos da Ailana</title>
+
+  <title>Ailana faz 9 anos!</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
+  <!-- DECORAÇÃO -->
   <div class="background-decor" aria-hidden="true">
     <span class="cloud cloud-one"></span>
     <span class="cloud cloud-two"></span>
     <span class="cloud cloud-three"></span>
+
     <span class="sparkle sparkle-one">✦</span>
     <span class="sparkle sparkle-two">✧</span>
     <span class="sparkle sparkle-three">✦</span>
     <span class="sparkle sparkle-four">✧</span>
+
     <span class="floating-heart heart-one">♥</span>
     <span class="floating-heart heart-two">♥</span>
   </div>
 
   <main class="card">
 
-    <div class="header-badge">✨ Você está convidado(a)! ✨</div>
+    <div class="header-badge">
+      ✨ Você está convidado(a)! ✨
+    </div>
 
     <div class="intro-note">
       Uma comemoração cheia de alegria está chegando!
     </div>
 
+    <!-- NOME -->
     <header class="name-container">
       <p class="eyebrow">Vem comemorar comigo!</p>
+
       <h1 class="name">Ailana</h1>
+
       <div class="age-tag">🎀 9 anos 🎀</div>
     </header>
 
+    <!-- MENSAGEM -->
     <section class="illustration-box" aria-label="Mensagem da festa">
 
       <div class="party-art" aria-hidden="true">
@@ -49,7 +64,9 @@
         <span class="art-star star-right">✧</span>
       </div>
 
-      <h2 class="theme-title">Prepare-se para brilhar!</h2>
+      <h2 class="theme-title">
+        Prepare-se para brilhar!
+      </h2>
 
       <p class="subtitle">
         Vai ter muita diversão, alegria e momentos especiais.
@@ -59,11 +76,11 @@
     </section>
 
     <!-- DETALHES DA FESTA -->
-
     <section class="details-grid">
 
       <div class="detail-card">
         <div class="detail-icon">📅</div>
+
         <div class="detail-text">
           <h3>Data</h3>
           <p>Sábado, 02 de janeiro de 2027</p>
@@ -72,6 +89,7 @@
 
       <div class="detail-card">
         <div class="detail-icon">⏰</div>
+
         <div class="detail-text">
           <h3>Horário</h3>
           <p>19h30</p>
@@ -80,16 +98,19 @@
 
       <div class="detail-card">
         <div class="detail-icon">📍</div>
+
         <div class="detail-text">
           <h3>Local</h3>
-          <p>Rua Sebastião Sabino de Oliveira (Antiga E), nº 60, Bairro Vila Olímpica</p>
+          <p>
+            Rua Sebastião Sabino de Oliveira (Antiga E),
+            nº 60, Bairro Vila Olímpica, Araguari - MG
+          </p>
         </div>
       </div>
 
     </section>
 
     <!-- CONTAGEM REGRESSIVA -->
-
     <section class="countdown-section">
 
       <div class="countdown-title" id="countdownTitle">
@@ -121,8 +142,7 @@
       </div>
     </section>
 
-    <!-- SUGESTÃO DE PRESENTE -->
-
+    <!-- PRESENTES -->
     <section class="expandable-section">
 
       <button
@@ -130,11 +150,10 @@
         type="button"
         aria-expanded="false"
         aria-controls="gifts"
-        onclick="toggleExpand('gifts')">
-
+        onclick="toggleExpand('gifts')"
+      >
         <span>🎁 Sugestão de presente</span>
         <span class="expand-arrow" id="gifts-arrow">＋</span>
-
       </button>
 
       <div id="gifts" class="expand-content" hidden>
@@ -145,7 +164,7 @@
 
         Mas, caso queira me presentear:
 
-        <br>
+        <br><br>
 
         • <strong>Roupa:</strong> tamanho 14
 
@@ -157,8 +176,7 @@
 
     </section>
 
-    <!-- INFORMAÇÕES IMPORTANTES -->
-
+    <!-- INFORMAÇÕES -->
     <section class="expandable-section">
 
       <button
@@ -166,16 +184,18 @@
         type="button"
         aria-expanded="false"
         aria-controls="info"
-        onclick="toggleExpand('info')">
-
+        onclick="toggleExpand('info')"
+      >
         <span>ℹ️ Informações importantes</span>
         <span class="expand-arrow" id="info-arrow">＋</span>
-
       </button>
 
       <div id="info" class="expand-content" hidden>
 
         O endereço da comemoração já está disponível!
+
+        <br><br>
+
         Consulte o botão de localização para encontrar o local. 💕
 
         <br><br>
@@ -186,17 +206,15 @@
 
     </section>
 
-    <!-- BOTÕES DO CONVITE -->
-
+    <!-- BOTÕES -->
     <div class="action-buttons">
 
       <button
         id="rsvpButton"
         class="btn btn-rsvp"
-        type="button">
-
+        type="button"
+      >
         💌 Confirmar presença
-
       </button>
 
       <a
@@ -204,63 +222,65 @@
         class="btn btn-whatsapp"
         href="#"
         target="_blank"
-        rel="noopener"
-        hidden>
-
+        rel="noopener noreferrer"
+        hidden
+      >
         💬 Dúvidas / WhatsApp
-
       </a>
 
       <a
-  id="locationButton"
-  class="btn btn-location"
-  href="https://maps.app.goo.gl/efNbMErWeLWjD2LV9"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  🗺️ Ver localização no mapa
-</a>
+        id="locationButton"
+        class="btn btn-location"
+        href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Sebasti%C3%A3o%20Sabino%20de%20Oliveira%2C%2060%2C%20Vila%20Ol%C3%ADmpica%2C%20Araguari%2C%20MG"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        🗺️ Ver localização no mapa
+      </a>
 
       <button
         type="button"
         onclick="throwConfetti()"
-        class="btn btn-confetti">
-
+        class="btn btn-confetti"
+      >
         🎉 Comemorar com confetes!
-
       </button>
 
     </div>
 
     <footer>
-      <p>Estou esperando você para fazer parte dessa festa! 💖</p>
+      <p>
+        Estou esperando você para fazer parte dessa festa! 💖
+      </p>
     </footer>
 
   </main>
 
-  <!-- POP-UP DE CONFIRMAÇÃO -->
-
+  <!-- MODAL -->
   <div
     id="rsvpModal"
     class="rsvp-modal"
-    aria-hidden="true">
+    aria-hidden="true"
+  >
 
     <div
       class="rsvp-modal-backdrop"
-      data-close-rsvp>
-    </div>
+      data-close-rsvp
+    ></div>
 
     <section
       class="rsvp-dialog"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="rsvpTitle">
+      aria-labelledby="rsvpTitle"
+    >
 
       <button
         class="modal-close"
         type="button"
         aria-label="Fechar formulário"
-        data-close-rsvp>
+        data-close-rsvp
+      >
         ×
       </button>
 
@@ -290,7 +310,8 @@
             maxlength="120"
             autocomplete="name"
             placeholder="Digite seu nome completo"
-            required>
+            required
+          >
 
         </div>
 
@@ -308,7 +329,8 @@
               max="20"
               step="1"
               value="1"
-              required>
+              required
+            >
 
           </div>
 
@@ -324,7 +346,8 @@
               max="20"
               step="1"
               value="0"
-              required>
+              required
+            >
 
           </div>
 
@@ -341,7 +364,8 @@
             name="observacao"
             rows="3"
             maxlength="300"
-            placeholder="Alguma informação que precisamos saber?"></textarea>
+            placeholder="Alguma informação que precisamos saber?"
+          ></textarea>
 
         </div>
 
@@ -349,23 +373,22 @@
           id="rsvpStatus"
           class="rsvp-status"
           role="status"
-          aria-live="polite">
-        </p>
+          aria-live="polite"
+        ></p>
 
         <button
           id="btnSubmitRSVP"
           class="btn btn-rsvp rsvp-submit"
-          type="submit">
-
+          type="submit"
+        >
           💌 Enviar confirmação
-
         </button>
 
       </form>
 
       <p class="rsvp-privacy">
-        Sua confirmação será registrada na planilha e,
-        em seguida, o WhatsApp será aberto.
+        A confirmação será enviada pelo WhatsApp
+        quando o número estiver configurado.
       </p>
 
     </section>
