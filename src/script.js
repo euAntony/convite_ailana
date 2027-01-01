@@ -1,8 +1,8 @@
 // ===== EDITE SOMENTE ESTES DADOS =====
 const FESTA = {
-  nome: 'Nome',                         // nome da aniversariante
+  nome: 'Ailana',                         // nome da aniversariante
   data: 'A definir',                    // ex.: 'Sábado, 20 de março'
-  hora: 'A definir',                    // ex.: '15h às 19h'
+  hora: '19h30',                    // ex.: '15h às 19h'
   local: 'A definir',                   // ex.: 'Rua Exemplo, 100 - Bairro'
   whatsapp: ''                          // DDI + DDD + número, só dígitos: 55XXXXXXXXXXX
 };
