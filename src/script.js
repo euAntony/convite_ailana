@@ -1,10 +1,10 @@
 // ===== EDITE SOMENTE ESTES DADOS =====
 const FESTA = {
-  nome: 'Ailana',                         // nome da aniversariante
-  data: 'A definir',                    // ex.: 'Sábado, 20 de março'
-  hora: '19h30',                    // ex.: '15h às 19h'
-  local: 'A definir',                   // ex.: 'Rua Exemplo, 100 - Bairro'
-  whatsapp: ''                          // DDI + DDD + número, só dígitos: 55XXXXXXXXXXX
+  nome: 'Ailana',
+  data: 'Sábado, 02 de janeiro de 2027',
+  hora: '19h30',
+  local: 'Rua Sebastião Sabino de Oliveira (Antiga E), nº 60, Bairro Vila Olímpica',
+  whatsapp: ''
 };
 
 // Preenche os textos da página
@@ -14,9 +14,12 @@ document.querySelectorAll('[data-campo]').forEach((el) => {
 document.title = `${FESTA.nome} faz 9 anos!`;
 
 // Links do mapa e da confirmação
-const mapa = document.getElementById('btn-mapa');
-mapa.href = 'https://maps.app.goo.gl/efNbMErWeLWjD2LV9' + encodeURIComponent(FESTA.local);
-mapa.hidden = FESTA.local === 'A definir';
+const mapa = document.getElementById('locationButton');
+
+if (mapa) {
+  mapa.href = 'https://maps.app.goo.gl/efNbMErWeLWjD2LV9';
+  mapa.hidden = false;
+}
 
 const mensagem = `Oi! Confirmo presença no aniversário da ${FESTA.nome} 🎉`;
 document.getElementById('btn-confirmar').href =
